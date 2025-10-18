@@ -14,7 +14,6 @@ export const routes = [
     handler: async (req, res) => {
       const { title, description } = req.body || {};
 
-      // Lê tasks do CSV e insere cada uma delas no banco
       try {
         const tasksFromCSV = await readCSV("./src/dados.csv");
 
@@ -40,13 +39,11 @@ export const routes = [
           .end(JSON.stringify({ error: "Erro ao importar tasks do CSV." }));
       }
 
-      // Se não há title e description no body, retorna as tasks do CSV
       if (!title || !description) {
         const allTasks = database.select("tasks");
         return res.writeHead(200).end(JSON.stringify(allTasks));
       }
 
-      // Adiciona a nova task enviada pelo body da requisição
       const task = {
         id: randomUUID(),
         title,
