@@ -1,7 +1,15 @@
 export function extractQuerysParams(query) {
-  return query.subtr(1).split('&').reduce((queryParams, items) => {
-    const [key, value] = param.split('=')
+  if (!query || query.length <= 1) {
+    return {};
+  }
 
-    queryParams[key] = value
-  }, {})
+  return query
+    .substr(1)
+    .split("&")
+    .reduce((queryParams, item) => {
+      const [key, value] = item.split("=");
+
+      queryParams[key] = value;
+      return queryParams;
+    }, {});
 }
